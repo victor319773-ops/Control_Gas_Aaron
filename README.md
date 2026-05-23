@@ -112,3 +112,5 @@ Las vistas fueron programadas usando el motor de plantillas Thymeleaf, lo que pe
 
 <img width="1024" height="785" alt="image" src="https://github.com/user-attachments/assets/8a9fa8bf-7a25-4b21-9c23-a15c9e768be0" />
 
+https://docs.google.com/document/d/1IQG6ApP654UZXi-YFAxQLa_b_ivkr1SdTd0Ufm__2io/edit?tab=t.0
+
