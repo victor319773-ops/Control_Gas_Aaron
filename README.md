@@ -72,6 +72,8 @@ El sistema sigue un patrón de diseño arquitectónico en **4 capas**: `Model` (
 
 </details>
 
+<img width="1024" height="559" alt="image" src="https://github.com/user-attachments/assets/9082fd9b-5282-4ca8-a465-74741743bc0b" />
+
 ---
 
 ## 🎨 FASE III. Diseño de Software
