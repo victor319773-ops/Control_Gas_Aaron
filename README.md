@@ -31,7 +31,12 @@ El sistema se delimita bajo una arquitectura de tres componentes core:
 
 > **⚠️ Exclusiones:** El sistema no realiza facturación electrónica directa ante el SAT ni control administrativo de nómina o recursos humanos.
 
+
+  <img width="675" height="205" alt="scren1" src="https://github.com/user-attachments/assets/4a821388-442d-4a65-a8d1-f56c73a84b9a" />
+
 ---
+
+
 
 ## 📊 FASE II. Análisis de Software
 
@@ -98,5 +103,8 @@ spring.jpa.hibernate.ddl-auto=update
 spring.jpa.show-sql=true
 4.2 Interfaces Web Responsivas e Inyección Dinámica
 Las vistas fueron programadas usando el motor de plantillas Thymeleaf, lo que permite inyectar dinámicamente en el HTML los datos del despachador en sesión (${empleadoLogueado}) y los objetos necesarios para evitar errores de compilación en el servidor. El diseño responsivo se garantiza mediante el Grid System de Bootstrap 5, asegurando una consistencia perfecta en cualquier navegador móvil o de escritorio.
+```
 
-4.3 Análisis Estratégico FODA
+###4.3 Análisis Estratégico FODA
+ <img width="651" height="296" alt="foda" src="https://github.com/user-attachments/assets/fadcae7b-5cd2-4e39-beee-d2e74a3cd7c5" />
+
