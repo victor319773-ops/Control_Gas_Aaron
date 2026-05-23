@@ -1,0 +1,134 @@
+//* ==========================================================================
+   Importación de Tipografía Inter (Estilo Apple / Stripe)
+   ========================================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #f8fafc; /* Gris casi blanco, ultra limpio */
+    color: #1e293b; /* Texto pizarra oscuro para lectura perfecta */
+    min-height: 100vh;
+    letter-spacing: -0.01em;
+}
+
+/* ==========================================================================
+   Estructura Base (Tarjetas y Paneles)
+   ========================================================================== */
+.main-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+}
+
+/* Tarjetas de las bombas: minimalistas, sin colores pesados */
+.bomba-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Efecto hover premium y sutil */
+.bomba-card:hover {
+    border-color: #cbd5e1;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+}
+
+/* Caja de totales con un fondo gris limpio */
+.bg-linear-card {
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0 !important;
+}
+
+/* ==========================================================================
+   Inputs y Formularios Pulidos (Bordes Finos)
+   ========================================================================== */
+.form-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #64748b;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.form-control {
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 0.9rem;
+    color: #0f172a;
+    background-color: #ffffff;
+    transition: all 0.15s ease;
+}
+
+/* Enfoque elegante sin sombras gigantes */
+.form-control:focus {
+    border-color: #0f172a; /* El borde se vuelve oscuro al escribir */
+    box-shadow: 0 0 0 2px rgba(15, 23, 42, 0.08);
+    background-color: #ffffff;
+}
+
+/* Ocultar flechas de números para mantener la finura */
+input[type=number]::-webkit-inner-spin-button, 
+input[type=number]::-webkit-outer-spin-button { 
+    -webkit-appearance: none; 
+    margin: 0; 
+}
+
+/* ==========================================================================
+   Botones de Identidad Sobria
+   ========================================================================== */
+.btn-primary-modern {
+    background-color: #0f172a; /* Negro/Azul oscuro profundo (Estilo Apple) */
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 28px;
+    font-weight: 500;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.15s ease;
+}
+
+.btn-primary-modern:hover {
+    background-color: #1e293b;
+    color: #ffffff;
+}
+
+/* ==========================================================================
+   Tablas de Historial Finas
+   ========================================================================== */
+.table-modern {
+    width: 100%;
+}
+
+.table-modern th {
+    font-family: 'Inter', sans-serif;
+    color: #475569;
+    font-weight: 600;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border-bottom: 2px solid #e2e8f0;
+    padding: 12px;
+}
+
+.table-modern tbody tr {
+    border-bottom: 1px solid #f1f5f9;
+    transition: background-color 0.15s ease;
+}
+
+.table-modern tbody tr:hover {
+    background-color: #f8fafc;
+}
+
+.table-modern tbody td {
+    padding: 14px 12px;
+    font-size: 0.9rem;
+    color: #334155;
+    vertical-align: middle;
+}

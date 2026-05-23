@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Control de Bombas - Gasolinera</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            
+            <div class="card main-card p-4 p-md-5">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <div>
+                        <h2 class="fw-bold text-dark m-0">⛽ Cierre de Turno</h2>
+                        <p class="text-muted small m-0">Control diario y arqueo de mangueras</p>
+                    </div>
+                    <div>
+                        <a th:href="@{/historial}" class="btn btn-outline-secondary btn-sm rounded-pill px-3 me-2">
+                            <i class="bi bi-clock-history"></i> Ver Historial
+                        </a>
+                        <a th:href="@{/logout}" class="btn btn-outline-danger btn-sm rounded-pill px-3">
+                            <i class="bi bi-box-arrow-right"></i> Salir
+                        </a>
+                    </div>
+                </div>
+
+                <form th:action="@{/calcular}" th:object="${corte}" method="POST">
+                    
+                    <div class="row g-4 mb-4">
+                        <div class="col-md-6">
+                            <div class="p-3 bomba-card">
+                                <h4 class="section-title text-primary"><i class="bi bi-fuel-pump"></i> Bomba 1</h4>
+                                <div class="row g-2">
+                                    <div class="col-6">
+                                        <label class="form-label">Magna Inicio (lts)</label>
+                                        <input type="number" step="0.01" th:field="*{m1_magna_inicio}" class="form-control" required min="0">
+                                    </div>
+                                    <div class="col-6">
+                                        <label class="form-label">Magna Fin (lts)</label>
+                                        <input type="number" step="0.01" th:field="*{m1_magna_fin}" class="form-control" required min="0">
+                                    </div>
+                                    <div class="col-6 mt-3">
+                                        <label class="form-label">Premium Inicio (lts)</label>
+                                        <input type="number" step="0.01" th:field="*{m1_premium_inicio}" class="form-control" required min="0">
+                                    </div>
+                                    <div class="col-6 mt-3">
+                                        <label class="form-label">Premium Fin (lts)</label>
+                                        <input type="number" step="0.01" th:field="*{m1_premium_fin}" class="form-control" required min="0">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="p-3 bomba-card">
+                                <h4 class="section-title text-primary"><i class="bi bi-fuel-pump"></i> Bomba 2</h4>
+                                <div class="row g-2">
+                                    <div class="col-6">
+                                        <label class="form-label">Magna Inicio (lts)</label>
+                                        <input type="number" step="0.01" th:field="*{m2_magna_inicio}" class="form-control" required min="0">
+                                    </div>
+                                    <div class="col-6">
+                                        <label class="form-label">Magna Fin (lts)</label>
+                                        <input type="number" step="0.01" th:field="*{m2_magna_fin}" class="form-control" required min="0">
+                                    </div>
+                                    <div class="col-6 mt-3">
+                                        <label class="form-label">Premium Inicio (lts)</label>
+                                        <input type="number" step="0.01" th:field="*{m2_premium_inicio}" class="form-control" required min="0">
+                                    </div>
+                                    <div class="col-6 mt-3">
+                                        <label class="form-label">Premium Fin (lts)</label>
+                                        <input type="number" step="0.01" th:field="*{m2_premium_fin}" class="form-control" required min="0">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="p-3 bomba-card mb-4">
+                        <h4 class="section-title text-success"><i class="bi bi-cash-coin"></i> Precios, Gastos y Vales</h4>
+                        <div class="row g-3">
+                            <div class="col-md-4">
+                                <label class="form-label">Precio Magna ($)</label>
+                                <input type="number" step="0.01" th:field="*{precio_magna}" class="form-control" required min="0">
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Precio Premium ($)</label>
+                                <input type="number" step="0.01" th:field="*{precio_premium}" class="form-control" required min="0">
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Folios (Cantidad de $1000)</label>
+                                <input type="number" th:field="*{folios_mil}" class="form-control" required min="0">
+                            </div>
+                            <div class="col-md-6 mt-3">
+                                <label class="form-label">Total Pagos Tarjeta ($)</label>
+                                <input type="number" step="0.01" th:field="*{pagos_tarjeta}" class="form-control" required min="0">
+                            </div>
+                            <div class="col-md-6 mt-3">
+                                <label class="form-label">Gastos / Devoluciones ($)</label>
+                                <input type="number" step="0.01" th:field="*{gastos_dev}" class="form-control" required min="0">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-between align-items-center mt-4">
+                        <div class="text-secondary small">
+                            <i class="bi bi-person-circle"></i> Empleado activo: 
+                            <strong th:text="${empleadoLogueado}">Cargando...</strong>
+                        </div>
+                        <button type="submit" class="btn btn-primary-modern px-5 shadow-sm">
+                            <i class="bi bi-calculator"></i> Calcular Corte y Procesar
+                        </button>
+                    </div>
+
+                </form>
+            </div>
+            
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

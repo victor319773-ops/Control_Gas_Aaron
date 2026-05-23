@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar Sesión - Gasolinera</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link th:href="@{/css/estilos.css}" rel="stylesheet">
+</head>
+<body class="d-flex align-items-center justify-content-center" style="min-height: 100vh; background-color: #f4f6f9;">
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+            <div class="card p-4 p-md-5 shadow-sm text-center" style="border-radius: 15px; background: #ffffff;">
+                <h3 class="fw-bold text-dark mb-1">⛽ Sistema de Cortes</h3>
+                <p class="text-muted small mb-4">Ingresa tus credenciales para continuar</p>
+                
+                <div th:if="${error}" class="alert alert-danger small text-start p-2" role="alert">
+                    <span th:text="${error}">Error</span>
+                </div>
+                
+                <form th:action="@{/login}" method="POST">
+                    <div class="mb-3 text-start">
+                        <label class="form-label small fw-medium">Usuario / No. Empleado</label>
+                        <input type="text" name="usuario" class="form-control" placeholder="ej. aaron" required>
+                    </div>
+                    <div class="mb-4 text-start">
+                        <label class="form-label small fw-medium">Contraseña</label>
+                        <input type="password" name="contrasenia" class="form-control" placeholder="••••••••" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100 py-2 fw-semibold mb-3">
+                        Ingresar al Sistema
+                    </button>
+                </form>
+
+                <hr class="text-muted my-3">
+
+                <div class="text-center">
+                    <a th:href="@{/registrar}" class="text-decoration-none small fw-medium text-primary">
+                        ¿Eres nuevo despachador? Regístrate aquí →
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

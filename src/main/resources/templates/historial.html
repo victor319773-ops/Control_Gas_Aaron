@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Historial de Cortes - Gasolinera</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+
+<div class="container-fluid py-5 px-md-5">
+    <div class="card main-card p-4">
+        
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <h2 class="fw-bold text-dark m-0">📋 Control de Ventas e Historial</h2>
+                <p class="text-muted small m-0">Resumen de auditoría de turnos cerrados</p>
+            </div>
+            <a th:href="@{/calculador}" class="btn btn-primary-modern">
+                <i class="bi bi-calculator"></i> Volver al Calculador
+            </a>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead class="table-dark">
+                    <tr>
+                        <th>ID</th>
+                        <th>Fecha / Hora</th>
+                        <th>Despachador</th>
+                        <th class="text-center">Venta Bruta ($)</th>
+                        <th class="text-center">Tarjetas / Gastos</th>
+                        <th class="text-center">Folios ($1000)</th>
+                        <th class="text-center">Efectivo Final</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="c : ${cortes}">
+                        <td class="fw-bold" th:text="'#' + ${c.id}">#1</td>
+                        
+                        <td class="small text-muted" th:text="${#temporals.format(c.fecha, 'dd/MM/yyyy hh:mm a')}">15/05/2026 07:00 PM</td>
+                        
+                        <td class="empleado-name">
+                            <i class="bi bi-person-fill text-secondary"></i> 
+                            <span th:text="${c.empleado != null ? c.empleado : 'No asignado'}">Empleado</span>
+                        </td>
+                        
+                        <td class="text-center">
+                            <span class="badge bg-light text-dark border badge-money" th:text="'$ ' + ${c.subtotal}">
+                                $ 0.00
+                            </span>
+                        </td>
+
+                        <td class="text-center text-danger small">
+                            $ <span th:text="${c.pagos_tarjeta}">0</span> (T) <br>
+                            $ <span th:text="${c.gastos_dev}">0</span> (G)
+                        </td>
+
+                        <td class="text-center">
+                            <span class="text-secondary small">
+                                <span th:text="${c.folios_mil}">0</span> v.<br>
+                                <small class="text-danger">-$ <span th:text="${c.folios_mil * 1000}">0</span></small>
+                            </span>
+                        </td>
+
+                        <td class="text-center">
+                            <span class="badge bg-success badge-money" th:text="'$ ' + ${c.total_final}">
+                                $ 0.00
+                            </span>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <div th:if="${#lists.isEmpty(cortes)}" class="alert alert-info text-center mt-3">
+            No hay registros de cortes de turno en el sistema todavía.
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>
