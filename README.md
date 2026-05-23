@@ -106,5 +106,7 @@ Las vistas fueron programadas usando el motor de plantillas Thymeleaf, lo que pe
 ```
 
 ###4.3 Análisis Estratégico FODA
- <img width="651" height="296" alt="foda" src="https://github.com/user-attachments/assets/fadcae7b-5cd2-4e39-beee-d2e74a3cd7c5" />
+
+
+<img width="1024" height="785" alt="image" src="https://github.com/user-attachments/assets/8a9fa8bf-7a25-4b21-9c23-a15c9e768be0" />
 
